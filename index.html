@@ -419,9 +419,50 @@
     opacity:1;
     transform:translateY(0);
   }
+
+  /* ---------- reading progress bar ---------- */
+  .progress{ position:fixed; top:0; left:0; height:4px; width:100%; z-index:100; pointer-events:none; }
+  .progress span{
+    display:block; height:100%; width:0%;
+    background:linear-gradient(90deg, var(--blue), var(--red));
+    box-shadow:0 0 12px rgba(0,229,255,0.7), 0 0 18px rgba(255,42,77,0.5);
+  }
+
+  /* ---------- sticky top menu ---------- */
+  .top-nav{
+    position:sticky; top:0; z-index:60;
+    background:rgba(10,10,12,0.88);
+    -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .top-nav .wrap{
+    display:flex; gap:12px; align-items:center;
+    padding-top:12px; padding-bottom:12px;
+    overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch;
+  }
+  .top-nav .wrap::-webkit-scrollbar{ display:none; }
+  .top-nav a{
+    flex:0 0 auto; white-space:nowrap; text-decoration:none;
+    font-family:'Fredoka',sans-serif; font-weight:700; font-size:13.5px; letter-spacing:0.04em;
+    color:var(--black); background:linear-gradient(135deg, var(--blue), var(--red));
+    padding:8px 18px; border-radius:999px;
+    box-shadow:0 3px 0 rgba(0,0,0,0.4);
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .top-nav a:hover{ transform:translateY(-2px); box-shadow:0 5px 0 rgba(0,0,0,0.4); }
+  .top-nav a:active{ transform:translateY(1px); box-shadow:0 1px 0 rgba(0,0,0,0.4); }
 </style>
 </head>
 <body>
+
+<div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+<nav class="top-nav" aria-label="Site menu">
+  <div class="wrap">
+    <a href="captures.html">View the Collection &rarr;</a>
+    <a href="curators-statement.html">Curator's Statement &rarr;</a>
+  </div>
+</nav>
 
 <div class="depth-blob depth-blob-1"></div>
 <div class="depth-blob depth-blob-2"></div>
@@ -461,10 +502,7 @@
 
 <section class="reveal">
   <div class="wrap">
-    <a class="banner-link" href="captures.html">
-      VIEW THE COLLECTION
-      <small>Browse every capture logged so far</small>
-    </a>
+
 
     <h2 class="section-head">Plan of Capture Action</h2>
     <div class="plan-block">
@@ -541,6 +579,20 @@
     });
   }, {threshold:0.15});
   targets.forEach(t=>io.observe(t));
+})();
+
+// reading progress bar
+(function(){
+  var bar=document.getElementById('progressBar'); if(!bar) return;
+  var ticking=false;
+  function update(){
+    ticking=false;
+    var max=document.documentElement.scrollHeight-window.innerHeight;
+    bar.style.width=(max>0 ? Math.min(100, Math.max(0, window.scrollY/max*100)) : 0)+'%';
+  }
+  window.addEventListener('scroll', function(){ if(!ticking){ ticking=true; requestAnimationFrame(update); } }, {passive:true});
+  window.addEventListener('resize', update);
+  update();
 })();
 </script>
 </body>
