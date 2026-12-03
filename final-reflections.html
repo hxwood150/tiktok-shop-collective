@@ -171,9 +171,18 @@
     .scroll-cue span, .hero::before, h1.title{ animation:none; }
     html{ scroll-behavior:auto; }
   }
+
+  /* ---------- reading progress bar ---------- */
+  .progress{ position:fixed; top:0; left:0; height:4px; width:100%; z-index:100; pointer-events:none; }
+  .progress span{
+    display:block; height:100%; width:0%;
+    background:linear-gradient(90deg, var(--blue), var(--red));
+    box-shadow:0 0 12px rgba(0,229,255,0.7), 0 0 18px rgba(255,42,77,0.5);
+  }
 </style>
 </head>
 <body>
+<div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
 
 <div class="depth-blob depth-blob-1"></div>
 <div class="depth-blob depth-blob-2"></div>
@@ -261,6 +270,20 @@
       if(n > 0) el.textContent = n;
     })
     .catch(()=>{});
+})();
+
+// reading progress bar
+(function(){
+  var bar=document.getElementById('progressBar'); if(!bar) return;
+  var ticking=false;
+  function update(){
+    ticking=false;
+    var max=document.documentElement.scrollHeight-window.innerHeight;
+    bar.style.width=(max>0 ? Math.min(100, Math.max(0, window.scrollY/max*100)) : 0)+'%';
+  }
+  window.addEventListener('scroll', function(){ if(!ticking){ ticking=true; requestAnimationFrame(update); } }, {passive:true});
+  window.addEventListener('resize', update);
+  update();
 })();
 </script>
 
