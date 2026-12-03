@@ -375,15 +375,46 @@
     color:var(--black); border-color:transparent;
     background:linear-gradient(135deg, var(--blue), var(--red));
   }
-  .entry{ scroll-margin-top:62px; }
+  .entry{ scroll-margin-top:124px; }
   @media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } }
 
   .entry .visual + p{ margin-top:30px; }
+
+  /* ---------- sticky top menu (matches index) ---------- */
+  .top-nav{
+    position:sticky; top:0; z-index:60;
+    background:rgba(10,10,12,0.88);
+    -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .top-nav .wrap{
+    display:flex; gap:12px; align-items:center;
+    padding-top:12px; padding-bottom:12px;
+    overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch;
+  }
+  .top-nav .wrap::-webkit-scrollbar{ display:none; }
+  .top-nav a{
+    flex:0 0 auto; white-space:nowrap; text-decoration:none;
+    font-family:'Fredoka',sans-serif; font-weight:700; font-size:13.5px; letter-spacing:0.04em;
+    color:var(--black); background:linear-gradient(135deg, var(--blue), var(--red));
+    padding:8px 18px; border-radius:999px;
+    box-shadow:0 3px 0 rgba(0,0,0,0.4);
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .top-nav a:hover{ transform:translateY(-2px); box-shadow:0 5px 0 rgba(0,0,0,0.4); }
+  .top-nav a:active{ transform:translateY(1px); box-shadow:0 1px 0 rgba(0,0,0,0.4); }
+  .section-nav{ top:var(--tn,61px); z-index:59; }
 </style>
 </head>
 <body>
 
 <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+<nav class="top-nav" aria-label="Site menu">
+  <div class="wrap">
+    <a href="index.html">&larr; Project Overview</a>
+    <a href="captures.html">View the Collection &rarr;</a>
+  </div>
+</nav>
 
 <div class="depth-blob depth-blob-1"></div>
 <div class="depth-blob depth-blob-2"></div>
@@ -391,7 +422,6 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="back-link" href="index.html">&larr; Back to Project Overview</a><a class="back-link" href="captures.html">View the Collection &rarr;</a>
     <h1 class="title">Curator's Statement</h1>
     <p class="byline">The TikTok Shop Collective &middot; A Capture Project by Hailey Woodruff</p>
   </div>
@@ -669,7 +699,7 @@ document.querySelectorAll('.card-flip-inner').forEach(function(el){
     if(bar) bar.style.width=pct+'%';
     var idx=-1;
     for(var i=0;i<secs.length;i++){
-      if(secs[i] && secs[i].getBoundingClientRect().top <= 120) idx=i;
+      if(secs[i] && secs[i].getBoundingClientRect().top <= 190) idx=i;
     }
     if(idx!==current){
       current=idx;
@@ -683,6 +713,13 @@ document.querySelectorAll('.card-flip-inner').forEach(function(el){
   window.addEventListener('scroll', function(){ if(!ticking){ ticking=true; requestAnimationFrame(update); } }, {passive:true});
   window.addEventListener('resize', update);
   update();
+})();
+
+// keep section menu docked under the top menu
+(function(){
+  var t=document.querySelector('.top-nav');
+  function f(){ if(t) document.documentElement.style.setProperty('--tn', t.offsetHeight+'px'); }
+  f(); window.addEventListener('resize', f); window.addEventListener('load', f);
 })();
 </script>
 
