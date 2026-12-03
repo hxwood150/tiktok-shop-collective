@@ -571,9 +571,19 @@
     .end-btn::before{ animation:none; opacity:0; }
     .end-btn, .end-btn .arrow{ transition:none; }
   }
+
+  /* ---------- reading progress bar ---------- */
+  .progress{ position:fixed; top:0; left:0; height:4px; width:100%; z-index:100; pointer-events:none; }
+  .progress span{
+    display:block; height:100%; width:0%;
+    background:linear-gradient(90deg, var(--blue), var(--red));
+    box-shadow:0 0 12px rgba(0,229,255,0.7), 0 0 18px rgba(255,42,77,0.5);
+  }
 </style>
 </head>
 <body>
+
+<div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
 
 <div class="depth-blob depth-blob-1"></div>
 <div class="depth-blob depth-blob-2"></div>
@@ -582,7 +592,10 @@
 
 <header class="hero">
   <div class="wrap">
-    <a class="back-link" href="index.html">← Back to Project Overview</a>
+    <div style="display:flex; flex-wrap:wrap; gap:18px;">
+      <a class="back-link" href="index.html">← Back to Project Overview</a>
+      <a class="back-link" href="curators-statement.html">Curator's Statement →</a>
+    </div>
     <div class="live-tag"><span class="live-dot"></span>FIELD LOG — FYP CAPTURES</div>
     <h1 class="title" style="font-size:clamp(28px,5vw,46px);">THE CAPTURE LOG</h1>
     <p class="thesis">
@@ -1100,6 +1113,20 @@ render();
     });
   }, {threshold:0.15});
   targets.forEach(t=>io.observe(t));
+})();
+
+// reading progress bar
+(function(){
+  var bar=document.getElementById('progressBar'); if(!bar) return;
+  var ticking=false;
+  function update(){
+    ticking=false;
+    var max=document.documentElement.scrollHeight-window.innerHeight;
+    bar.style.width=(max>0 ? Math.min(100, Math.max(0, window.scrollY/max*100)) : 0)+'%';
+  }
+  window.addEventListener('scroll', function(){ if(!ticking){ ticking=true; requestAnimationFrame(update); } }, {passive:true});
+  window.addEventListener('resize', update);
+  update();
 })();
 </script>
 
