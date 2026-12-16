@@ -627,10 +627,6 @@
     <p class="thesis">
       Every TikTok Shop advertisement is captured under the project's rule set. Collection is easily scrollable, similar to a shopping page.
     </p>
-    <div class="stats">
-      <div class="stat"><b id="stat-total">0</b><span>CAPTURES LOGGED</span></div>
-      <div class="stat"><b id="stat-days">0</b><span>DAYS ACTIVE</span></div>
-    </div>
   </div>
 </header>
 
@@ -709,7 +705,6 @@
     <div id="folderView" style="display:none;">
       <a class="back-link" href="#folders" style="margin-top:26px;">← All Folders</a>
       <h2 class="section-head" id="folderTitle" style="font-size:30px;"></h2>
-      <p class="section-sub" id="folderCount"></p>
       <div class="feed" id="feed"></div>
     </div>
   </div>
@@ -988,7 +983,6 @@ function renderAlbums(){
     <button type="button" class="album ${accent}" data-folder="${escapeHtml(name)}">
       <div class="album-cover">${cover ? `<img src="${cover.image}" alt="">` : ''}</div>
       <div class="album-name">${escapeHtml(name)}</div>
-      <div class="album-count">${list.length} ${list.length === 1 ? 'capture' : 'captures'}</div>
     </button>`;
   }).join('');
   wrap.querySelectorAll('.album').forEach(btn=>{
@@ -1079,16 +1073,8 @@ function escapeHtml(str){
   return d.innerHTML.replace(/"/g, '&quot;');
 }
 
-// ---------- stats ----------
-function renderStats(){
-  document.getElementById('stat-total').textContent = allPosts.length;
-  const uniqueDays = new Set(allPosts.map(p=>p.capturedAt)).size;
-  document.getElementById('stat-days').textContent = uniqueDays;
-}
-
 // ---------- main render + routing ----------
 function render(){
-  renderStats();
   const route = currentRoute();
   const inFolder = route !== null && (route === ALL || folderNames().indexOf(route) !== -1);
   document.getElementById('albumsView').style.display = inFolder ? 'none' : 'block';
@@ -1096,7 +1082,6 @@ function render(){
   if(inFolder){
     const list = postsIn(route);
     document.getElementById('folderTitle').textContent = route;
-    document.getElementById('folderCount').textContent = list.length + (list.length === 1 ? ' capture' : ' captures');
     renderFeed(list);
   } else {
     renderAlbums();
