@@ -1034,6 +1034,7 @@ function renderAlbums(){
     <button type="button" class="album ${accent}" data-folder="${escapeHtml(name)}">
       <div class="album-cover">${cover ? `<img src="${cover.image}" alt="">` : ''}</div>
       <div class="album-name">${escapeHtml(name)}</div>
+      <div class="album-count">${list.length} ${list.length === 1 ? 'capture' : 'captures'}</div>
     </button>`;
   }).join('');
   wrap.querySelectorAll('.album').forEach(btn=>{
